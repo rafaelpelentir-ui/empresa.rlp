@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finalizar Pedido - RRP</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Roboto, sans-serif; }
+        body { background-color: #0F172A; color: #F8FAFC; padding: 40px 20px; display: flex; flex-direction: column; align-items: center; min-height: 100vh; position: relative; }
+        .bg-logo { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 450px; height: 450px; opacity: 0.05; pointer-events: none; z-index: 0; }
+        .checkout-container { background-color: rgba(30, 41, 59, 0.9); border: 2px solid #334155; border-radius: 16px; padding: 40px; max-width: 600px; width: 100%; z-index: 1; box-shadow: 0 10px 25px rgba(0,0,0,0.5); }
+        .welcome-msg { text-align: center; margin-bottom: 25px; }
+        .welcome-msg h2 { color: #38BDF8; font-size: 2rem; margin-bottom: 5px; }
+        .welcome-msg p { color: #94A3B8; font-size: 1.1rem; font-style: italic; }
+        .explicacao-sistema { background-color: #0F172A; padding: 20px; border-radius: 8px; margin-bottom: 25px; border: 1px solid #1E293B; }
+        .explicacao-sistema h3 { font-size: 1.1rem; color: #38BDF8; margin-bottom: 8px; }
+        .explicacao-sistema p { font-size: 0.9rem; color: #94A3B8; line-height: 1.4; }
+        .summary-box { background: linear-gradient(135deg, #1E293B, #0F172A); border-left: 5px solid #38BDF8; padding: 15px; border-radius: 0 8px 8px 0; margin-bottom: 25px; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; font-size: 0.85rem; color: #94A3B8; margin-bottom: 5px; font-weight: 600; }
+        .form-group input, .form-group textarea { width: 100%; padding: 12px; background-color: #0F172A; border: 1px solid #334155; border-radius: 8px; color: white; font-size: 0.95rem; }
+        .form-group input:focus, .form-group textarea:focus { outline: none; border-color: #38BDF8; }
+        .regras-negocio { background-color: #1E1B4B; border: 1px solid #4338CA; padding: 15px; border-radius: 8px; margin-top: 20px; font-size: 0.9rem; color: #C7D2FE; }
+        .regras-negocio ul { list-style: none; margin-top: 5px; }
+        .regras-negocio li { margin-bottom: 6px; display: flex; align-items: center; }
+        .regras-negocio li::before { content: "•"; color: #818CF8; font-weight: bold; margin-right: 8px; }
+        .btn-whatsapp { background-color: #25D366; color: white; border: none; padding: 15px; border-radius: 8px; font-weight: bold; cursor: pointer; width: 100%; font-size: 1.1rem; margin-top: 20px; text-transform: uppercase; letter-spacing: 1px; display: block; text-align: center; text-decoration: none; }
+        .btn-whatsapp:hover { background-color: #20BA5A; }
+        .btn-back { background-color: transparent; color: #64748B; border: 1px solid #334155; padding: 10px; border-radius: 8px; cursor: pointer; width: 100%; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+    <svg class="bg-logo" viewBox="0 0 400 400" xmlns="http://w3.org">
+        <path d="M 130 250 L 130 110 M 130 110 L 170 110 C 200 110, 200 160, 170 160 L 130 160 M 160 160 L 185 250" stroke="#38BDF8" stroke-width="20" fill="none" transform="translate(310, 0) scale(-1, 1)" />
+        <path d="M 130 250 L 130 110 M 130 110 L 170 110 C 200 110, 200 160, 170 160 L 130 160 M 160 160 L 185 250" stroke="#38BDF8" stroke-width="20" fill="none" transform="translate(50, 0)" />
+        <path d="M 180 250 L 180 125 M 180 125 L 210 125 C 230 125, 230 165, 210 165 L 180 165" stroke="#A855F7" stroke-width="18" fill="none" />
+    </svg>
+
+    <div class="checkout-container">
+        <div class="welcome-msg">
+            <h2>Seja bem-vindo, se sinta em casa!</h2>
+            <p>RRP Currículos Inteligentes com IA</p>
+        </div>
+
+        <div class="explicacao-sistema">
+            <h3>Como funciona o nosso sistema?</h3>
+            <p>Após preencher os dados abaixo, você falará direto com o Rafael no suporte. Nossa Inteligência Artificial processará suas informações profissionais para gerar um design otimizado que destaca você nos processos seletivos.</p>
+        </div>
+
+        <div class="summary-box">
+            <p><strong>Plano Escolhido:</strong> <span id="plano-nome">Carregando...</span></p>
+            <p><strong>Preço:</strong> <span id="plano-preco">Carregando...</span></p>
+        </div>
+
+        <form>
+            <div class="form-group">
+                <label for="nome">Nome Completo</label>
+                <input type="text" id="nome" placeholder="Digite seu nome completo" required>
+            </div>
+            <div class="form-group">
+                <label for="dados">Informações de Contato (CEP, CPF, E-mail e Número)</label>
+                <textarea id="dados" rows="3" placeholder="Digite o seu CEP, CPF, Gmail e Telefone comercial" required></textarea>
+            </div>
+            <div class="form-group">
+                <label for="experiencias">Área de Atuação e Suas Experiências Profissionais</label>
+                <textarea id="experiencias" rows="4" placeholder="Descreva suas experiências profissionais anteriores (Até 4)" required></textarea>
+            </div>
+
+            <div class="regras-negocio">
+                <strong>📌 Termos e Condições Comerciais:</strong>
+                <ul>
+                    <li>Forma de pagamento aceita: <strong>Somente via PIX</strong></li>
+                    <li>Prazo de entrega padrão: Até <strong>4 dias úteis</strong></li>
+                    <li>Número oficial de atendimento da empresa: <strong>(46) 99912-6179</strong></li>
+                </ul>
+            </div>
+
+            <button type="button" class="btn-whatsapp" onclick="finalizarPedido()">Comprar Currículo</button>
+            <button type="button" class="btn-back" onclick="window.location.href='index.html'">Voltar para os Planos</button>
+        </form>
+    </div>
+
+    <script>
+        const nomePlano = localStorage.getItem('plano') || "Não Selecionado";
+        const valorPlano = parseFloat(localStorage.getItem('preco') || 0);
+
+        document.getElementById('plano-nome').innerText = nomePlano;
+        document.getElementById('plano-preco').innerText = `R$ ${valorPlano.toFixed(2).replace('.', ',')}`;
+
+        function finalizarPedido() {
+            const clienteNome = document.getElementById('nome').value;
+            const clienteDados = document.getElementById('dados').value;
+            const clienteExp = document.getElementById('experiencias').value;
+
+            if(!clienteNome || !clienteDados || !clienteExp) {
+                alert("Por favor, preencha todos os campos do formulário para o seu currículo!");
+                return;
+            }
+
+            const seuNumero = "5546999126179";
+            const textoMensagem = `Olá Rafael! Quero comprar meu currículo corporativo.%0A%0A` +
+                                 `*Plano Escolhido:* ${nomePlano} (R$ ${valorPlano.toFixed(2).replace('.', ',')})%0A` +
+                                 `*Nome:* ${clienteNome}%0A` +
+                                 `*Informações Pessoais:* ${clienteDados}%0A` +
+                                 `*Experiências:* ${clienteExp}%0A%0A` +
+                                 `Estou ciente de que o pagamento é feito por PIX e que o prazo é de até 4 dias úteis.`;
+
+            window.open(`https://whatsapp.com{seuNumero}&text=${textoMensagem}`, '_blank');
+        }
+    </script>
+</body>
+</html>
